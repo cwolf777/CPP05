@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:20:01 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/27 14:59:30 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/27 17:42:39 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ int main (void)
 	{
 		std::cout << "Exception " << e.what() << std::endl;
 	}
-
 	try
 	{
 		Bureaucrat Rex("Rex Mustermann", 170);
@@ -36,7 +35,6 @@ int main (void)
 	{
 		std::cout << "Exception " << e.what() << std::endl;	
 	}
-
 	try
 	{
 		Bureaucrat Bex("Bex Mustermann", 0);
