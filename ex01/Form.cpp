@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 18:21:51 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 11:13:14 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 12:39:58 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ Form::Form() : _name("Default Name"), _signed(false), _gradeToSign(50), _gradeTo
 	std::cout << "Form Default Constructor called" << std::endl;
 };
 
-Form::Form(std::string name, int gradeToSign, int gradeToExecute) : _signed(false), _name(name), _gradeToExecute(gradeToExecute), _gradeToSign(gradeToSign)
+Form::Form(std::string name, int gradeToSign, int gradeToExecute) : _name(name), _signed(false), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute)
 {
 	if (gradeToSign < 1)
 		throw GradeTooHighException();

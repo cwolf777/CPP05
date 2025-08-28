@@ -6,12 +6,16 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:22:05 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 11:00:28 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 12:39:03 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 #include <iostream>
+#include "Bureaucrat.hpp"
+#include "Form.hpp"
+
+class Form; 
 
 class Bureaucrat
 {
@@ -42,7 +46,7 @@ class Bureaucrat
 				const char* what() const throw();	
 		};
 		
-		void signForm(); //call Form::beSigned to attemp to sign Form, if yes print <burocreat> signed <form>
+		void signForm(Form &form); //call Form::beSigned to attemp to sign Form, if yes print <burocreat> signed <form>
 };
 
 std::ostream &operator<<(std::ostream &os, Bureaucrat &b);

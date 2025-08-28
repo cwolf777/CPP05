@@ -6,12 +6,14 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 18:20:55 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 11:01:52 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 12:37:21 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 #include "Bureaucrat.hpp"
+
+class Bureaucrat;
 
 class Form
 {

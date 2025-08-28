@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:21:25 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 11:12:40 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 12:38:24 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name)
 	std::cout << "Bureaucrat Constructor called" << std::endl;
 }
 
-Bureaucrat::Bureaucrat(const Bureaucrat& other) : _grade(other._grade), _name(other._name)
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : _name(other._name), _grade(other._grade) 
 {
 	std::cout << "Bureaucrat Copy Constructor called" << std::endl;
 }
@@ -90,8 +90,17 @@ std::ostream &operator<<(std::ostream &os, Bureaucrat &b)
 	return os;
 }
 
-void Bureaucrat::signForm()
+void Bureaucrat::signForm(Form &form)
 {
+	try
+	{
+		form.beSigned(*this);
+		std::cout << this->getName() << " signed " << form.getName() << std::endl;
+	}
+	catch (std::exception &e)
+	{
+		std::cout << this->getName() << " couldn’t sign "
+                  << form.getName() << " because " << e.what() << std::endl;
+	}
 	
-	Form::beSigned();
 }
