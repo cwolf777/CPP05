@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:22:05 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/27 14:29:54 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 10:59:09 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 class Bureaucrat
 {
 	private:
-		std::string _name;
+		const std::string _name;
 		int _grade;
 	public:
 		Bureaucrat();

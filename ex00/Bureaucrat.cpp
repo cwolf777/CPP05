@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:21:25 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/27 14:49:38 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 10:59:46 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ Bureaucrat::Bureaucrat(const Bureaucrat& other)
 	std::cout << "Bureaucrat Copy Constructor called" << std::endl;
 	if (this != &other)
 	{
-		_name = other._name;
 		_grade = other._grade;
 	}
 }
@@ -41,7 +40,6 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
 {
 	if (this != &other)
 	{
-		_name = other._name;
 		_grade = other._grade;
 	}
 	return *this;
