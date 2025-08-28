@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 18:20:55 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/27 18:50:07 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 11:01:52 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,19 @@
 class Form
 {
 	private:
-		std::string _name;
+		const std::string _name;
 		bool _signed;
-		int	_gradetToSign;
-		int	_gradetToExecute;
+		const int	_gradeToSign;
+		const int	_gradeToExecute;
 	
 	public:
 		Form();
-		Form(std::string name, int grade);
+		Form(std::string name, int gradeToSign, int gradeToExecute);
 		Form(const Form& other);
 		Form& operator=(const Form& other);
 		~Form();
 
-		beSigned(Bureaucrat b); //change Forms bool to signed if Grade high enough (or equal) of Bureaucrat b
+		void beSigned(Bureaucrat b); //change Forms bool to signed if Grade high enough (or equal) of Bureaucrat b
 								//if not -> ExceptionGradetoLow
 		
 		std::string getName();

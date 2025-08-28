@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:22:05 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/27 18:52:57 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/08/28 11:00:28 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 class Bureaucrat
 {
 	private:
-		std::string _name;
+		const std::string _name;
 		int _grade;
 	public:
 		Bureaucrat();
@@ -42,7 +42,7 @@ class Bureaucrat
 				const char* what() const throw();	
 		};
 		
-		signForm(); //call Form::beSigned to attemp to sign Form, if yes print <burocreat> signed <form>
+		void signForm(); //call Form::beSigned to attemp to sign Form, if yes print <burocreat> signed <form>
 };
 
 std::ostream &operator<<(std::ostream &os, Bureaucrat &b);
