@@ -46,7 +46,7 @@ class Bureaucrat
 				const char* what() const throw();	
 		};
 		
-		void signForm(Form &form); //call Form::beSigned to attemp to sign Form, if yes print <burocreat> signed <form>
+		void signForm(Form &form);
 };
 
 std::ostream &operator<<(std::ostream &os, Bureaucrat &b);

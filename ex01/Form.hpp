@@ -30,8 +30,7 @@ class Form
 		Form& operator=(const Form& other);
 		~Form();
 
-		void beSigned(Bureaucrat b); //change Forms bool to signed if Grade high enough (or equal) of Bureaucrat b
-								//if not -> ExceptionGradetoLow
+		void beSigned(Bureaucrat &b);
 		
 		std::string getName();
 		int			getGradeToSign();

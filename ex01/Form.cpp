@@ -81,11 +81,11 @@ const char* Form::GradeTooLowException::what() const throw()
 
 std::ostream &operator<<(std::ostream &os, Form &f)
 {
-	os << f.getName() << " needs Grade " << f.getGradeToSign() << " to be signed and Grade " << f.getGradeToExecute() << " to be executed";
+os << "[Name: " <<f.getName() << "] [Signing grade: " << f.getGradeToSign() << "] [Executing grade: " << f.getGradeToExecute() << "] [Status: " << (bool)f.getSignedBool() << "]";
 	return os;
 }
 
-void Form::beSigned(Bureaucrat b)
+void Form::beSigned(Bureaucrat &b)
 {
 	if (b.getGrade() <= getGradeToExecute())
 	{
