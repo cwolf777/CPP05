@@ -1,0 +1,54 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   AForm.hpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/27 18:20:55 by cwolf             #+#    #+#             */
+/*   Updated: 2025/08/28 12:37:21 by cwolf            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#pragma once
+#include <string>
+#include <iostream>
+
+class Bureaucrat;
+
+class AForm
+{
+	private:
+		const std::string _name;
+		bool _signed;
+		const int	_gradeToSign;
+		const int	_gradeToExecute;
+	
+	public:
+		AForm();
+		AForm(std::string name, int gradeToSign, int gradeToExecute);
+		AForm(const AForm& other);
+		AForm& operator=(const AForm& other);
+		virtual ~AForm();
+
+		void beSigned(Bureaucrat &b);
+		
+		std::string getName();
+		int			getGradeToSign();
+		int			getGradeToExecute();
+		bool		getSignedBool();
+	
+		class GradeTooHighException : public std::exception
+		{
+			public:
+				const char* what() const throw();	
+		};
+		
+		class GradeTooLowException : public std::exception
+		{
+			public:
+				const char* what() const throw();	
+		};		
+};
+
+std::ostream &operator<<(std::ostream &os, AForm &f);
