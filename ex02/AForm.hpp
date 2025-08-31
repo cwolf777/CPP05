@@ -23,6 +23,7 @@ class AForm
 		bool _signed;
 		const int	_gradeToSign;
 		const int	_gradeToExecute;
+		virtual void	performAction() const = 0;
 	
 	public:
 		AForm();
@@ -32,14 +33,13 @@ class AForm
 		virtual ~AForm();
 
 		void beSigned(Bureaucrat &b);
-		//void execute(Bureaucrat const & executor) const   
+		void execute(Bureaucrat const &executor) const;
 		// -> execute the form’s action in the concrete classes, if (form signed && grade of bureaucrat to exec high enough) else (excepction)
 		//
-		
-		std::string getName();
-		int			getGradeToSign();
-		int			getGradeToExecute();
-		bool		getSignedBool();
+		std::string getName() const;
+		int			getGradeToSign() const;
+		int			getGradeToExecute() const;
+		bool		getSignedBool() const;
 	
 		class GradeTooHighException : public std::exception
 		{
@@ -51,7 +51,13 @@ class AForm
 		{
 			public:
 				const char* what() const throw();	
-		};		
+		};
+
+		class notSignedException : public std::exception
+		{
+			public:
+				const char* what() const throw();
+		};
 };
 
 std::ostream &operator<<(std::ostream &os, AForm &f);

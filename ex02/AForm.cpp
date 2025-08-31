@@ -50,22 +50,22 @@ AForm::~AForm()
 	std::cout << "AForm Destructor called" << std::endl;
 }
 
-std::string AForm::getName()
+std::string AForm::getName() const
 {
 	return _name;
 }
 
-int AForm::getGradeToSign()
+int AForm::getGradeToSign() const
 {
 	return _gradeToSign;
 }
 
-int AForm::getGradeToExecute()
+int AForm::getGradeToExecute() const
 {
 	return _gradeToExecute;
 }
 
-bool AForm::getSignedBool()
+bool AForm::getSignedBool() const
 {
 	return _signed;
 }
@@ -79,6 +79,12 @@ const char* AForm::GradeTooLowException::what() const throw()
 {
 	return "Grade is too low!";
 }
+
+const char* AForm::notSignedException::what() const throw()
+{
+	return "Form is not signed!";
+}
+
 
 std::ostream &operator<<(std::ostream &os, AForm &f)
 {
@@ -94,4 +100,14 @@ void AForm::beSigned(Bureaucrat &b)
 	}
 	else
 		throw GradeTooLowException();
+}
+
+void AForm::execute(Bureaucrat const &executor) const
+{
+	if (_signed == false)
+		throw notSignedException();
+	else if (executor.getGrade() > _gradeToExecute)
+		throw GradeTooLowException();
+	else
+		performAction();
 }

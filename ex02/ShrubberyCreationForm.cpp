@@ -11,6 +11,8 @@
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
+#include <fstream>
+
 
 ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 145, 137), _target("Default Target")
 {
@@ -48,7 +50,49 @@ std::ostream &operator<<(std::ostream &os, ShrubberyCreationForm &f)
 	return os;
 }
 
-std::string ShrubberyCreationForm::getTarget()
+std::string ShrubberyCreationForm::getTarget() const
 {
     return _target;
+}
+
+void ShrubberyCreationForm::performAction() const
+{
+    std::ofstream outfile(getTarget() + "_shrubbery");
+    if(!outfile)
+	{
+		std::cerr << "Could not create output file\n";
+		return ;
+	}
+
+    outfile << R"(
+             _{\ _{\{\/}/}/}__
+            {/{/\}{/{/\}(\}{/\} _
+           {/{/\}{/{/\}(_)\}{/{/\}  _
+        {\{/(\}\}{/{/\}\}{/){/\}\} /\}
+       {/{/(_)/}{\{/)\}{\(_){/}/}/}/}
+      _{\{/{/{\{/{/(_)/}/}/}{\(/}/}/}
+     {/{/{\{\{\(/}{\{\/}/}{\}(_){\/}\}
+     _{\{/{\{/(_)\}/}{/{/{/\}\})\}{/\}
+    {/{/{\{\(/}{/{\{\{\/})/}{\(_)/}/}\}
+     {\{\/}(_){\{\{\/}/}(_){\/}{\/}/})/}
+      {/{\{\/}{/{\{\{\/}/}{\{\/}/}\}(_)
+     {/{\{\/}{/){\{\{\/}/}{\{\(/}/}\}/}
+      {/{\{\/}(_){\{\{\(/}/}{\(_)/}/}\}
+        {/({/{\{/{\{\/}(_){\/}/}\}/}(\}
+         (_){/{\/}{\{\/}/}{\{\)/}/}(_)
+           {/{/{\{\/}{/{\{\{\(_)/}
+            {/{\{\{\/}/}{\{\\}/}
+             {){/ {\/}{\/} \}\}
+             (_)  \.-'.-/
+         __...--- |'-.-'| --...__
+  _...--"   .-'   |'-.-'|  ' -.  ""--..__
+-"    ' .  . '    |.'-._| '  . .  '   
+.  '-  '    .--'  | '-.'|    .  '  . '
+         ' ..     |'-_.-|
+ .  '  .       _.-|-._ -|-._  .  '  .
+             .'   |'- .-|   '.
+ ..-'   ' .  '.   `-._.-´   .'  '  - .
+  .-' '        '-._______.-'     '  .
+       .      ~,
+)" << std::endl;
 }

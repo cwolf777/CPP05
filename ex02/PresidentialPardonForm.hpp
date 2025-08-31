@@ -25,7 +25,7 @@ class PresidentialPardonForm : public AForm
 		PresidentialPardonForm& operator=(const PresidentialPardonForm& other);
 		~PresidentialPardonForm();
 
-		std::string getTarget();
+		std::string getTarget() const;
 		// void	forwardInfo();
 
 

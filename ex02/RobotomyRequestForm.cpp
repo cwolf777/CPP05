@@ -48,7 +48,7 @@ std::ostream &operator<<(std::ostream &os, RobotomyRequestForm &f)
 	return os;
 }
 
-std::string RobotomyRequestForm::getTarget()
+std::string RobotomyRequestForm::getTarget() const
 {
     return _target;
 }

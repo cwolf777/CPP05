@@ -48,7 +48,7 @@ std::ostream &operator<<(std::ostream &os, PresidentialPardonForm &f)
 	return os;
 }
 
-std::string PresidentialPardonForm::getTarget()
+std::string PresidentialPardonForm::getTarget() const
 {
     return _target;
 }
