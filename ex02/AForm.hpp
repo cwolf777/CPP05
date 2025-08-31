@@ -34,8 +34,7 @@ class AForm
 
 		void beSigned(Bureaucrat &b);
 		void execute(Bureaucrat const &executor) const;
-		// -> execute the form’s action in the concrete classes, if (form signed && grade of bureaucrat to exec high enough) else (excepction)
-		//
+
 		std::string getName() const;
 		int			getGradeToSign() const;
 		int			getGradeToExecute() const;

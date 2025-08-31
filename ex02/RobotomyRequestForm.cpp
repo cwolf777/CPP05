@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "RobotomyRequestForm.hpp"
+#include <random>
 
 RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45), _target("Default Target")
 {
@@ -51,4 +52,15 @@ std::ostream &operator<<(std::ostream &os, RobotomyRequestForm &f)
 std::string RobotomyRequestForm::getTarget() const
 {
     return _target;
+}
+
+void RobotomyRequestForm::performAction() const
+{
+    std::cout << "MAKES SOME DRILLING NOISES" << std::endl;
+    std::srand(time(nullptr));
+
+    if (std::rand() % 2 == 0)
+        std::cout << getTarget() << " has been robotomized successfully!" << std::endl;
+    else
+        std::cout << "Robotomy failed on " << getTarget() << "!"  << std::endl;
 }

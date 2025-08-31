@@ -26,7 +26,7 @@ class PresidentialPardonForm : public AForm
 		~PresidentialPardonForm();
 
 		std::string getTarget() const;
-		// void	forwardInfo();
+		void	performAction() const override;
 
 
 };

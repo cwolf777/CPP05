@@ -26,9 +26,7 @@ class RobotomyRequestForm : public AForm
 		~RobotomyRequestForm();
 
 		std::string getTarget() const;
-		// void makeSound();
-
-
+		void	performAction() const override;
 };
 
 std::ostream &operator<<(std::ostream &os, RobotomyRequestForm &f);
