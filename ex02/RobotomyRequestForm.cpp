@@ -1,0 +1,54 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   RobotomyRequestForm:.cpp                          :+:      :+:    :+:    */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/27 18:21:51 by cwolf             #+#    #+#             */
+/*   Updated: 2025/08/28 12:39:58 by cwolf            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "RobotomyRequestForm.hpp"
+
+RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45), _target("Default Target")
+{
+    std::cout << "RobotomyRequestForm Default Constructor called" << std::endl;
+}
+
+RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm("RobotomyRequestForm", 72, 45), _target(target)
+{
+    std::cout << "RobotomyRequestForm Constructor called" << std::endl;
+}
+
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& other) : AForm(other), _target(other._target)
+{
+    std::cout << "RobotomyRequestForm Copy Constructor called" << std::endl;
+}
+
+RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm& other)
+{
+    if (this != &other)
+	{
+		 AForm::operator=(other);
+        _target = other._target;
+	}
+	return *this;
+}
+
+RobotomyRequestForm::~RobotomyRequestForm()
+{
+    std::cout << "RobotomyRequestForm Destructor called" << std::endl;
+}
+
+std::ostream &operator<<(std::ostream &os, RobotomyRequestForm &f)
+{
+    os << "[Target: " << f.getTarget() << "] [Name: " <<f.getName() << "] [Signing grade: " << f.getGradeToSign() << "] [Executing grade: " << f.getGradeToExecute() << "] [Status: " << (bool)f.getSignedBool() << "]";
+	return os;
+}
+
+std::string RobotomyRequestForm::getTarget()
+{
+    return _target;
+}

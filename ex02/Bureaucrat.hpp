@@ -47,6 +47,7 @@ class Bureaucrat
 		};
 		
 		void signForm(AForm &form);
+		//executeForm(AForm const & form) const -> attemp to execute form, print <bureaucrat> executed <form> or explicit error msg
 };
 
 std::ostream &operator<<(std::ostream &os, Bureaucrat &b);

@@ -12,26 +12,52 @@
 
 #include "Bureaucrat.hpp"
 #include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 #include <iostream>
  
+// int main() 
+// {
+//     Bureaucrat chef("John",1);
+//     Bureaucrat intern("Bob",150);
+//     ShrubberyCreationForm first("Target1");
+//     std::cout << first << std::endl;
+//     std::cout << std::endl;
+
+
+//     chef.signForm(first);
+//     std::cout << first << std::endl;
+//     std::cout << std::endl;
+
+//     ShrubberyCreationForm second("Target2");
+//     intern.signForm(second);
+//     std::cout << second << std::endl;
+//     std::cout << std::endl;
+
+//     second = first;
+//     std::cout << second << std::endl;
+//     std::cout << std::endl;
+// }
+
 int main() 
 {
-
-    ShrubberyCreationForm eins("Ziel");
-    std::cout << eins << std::endl;
+    Bureaucrat chef("John",1);
+    Bureaucrat intern("Bob",150);
+    PresidentialPardonForm first("Target1");
+    std::cout << first << std::endl;
     std::cout << std::endl;
 
-    Bureaucrat chef("john",1);
-    chef.signForm(eins);
-    std::cout << eins << std::endl;
+
+    chef.signForm(first);
+    std::cout << first << std::endl;
     std::cout << std::endl;
 
-    ShrubberyCreationForm zwei("NeuesZiel");
-
-    eins = zwei;
-    std::cout << eins << std::endl;
+    PresidentialPardonForm second("Target2");
+    intern.signForm(second);
+    std::cout << second << std::endl;
     std::cout << std::endl;
 
-    //schauen ob signed geaendert wurde  bei copy assignment operator
-
+    second = first;
+    std::cout << second << std::endl;
+    std::cout << std::endl;
 }
