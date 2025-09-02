@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:20:01 by cwolf             #+#    #+#             */
-/*   Updated: 2025/09/01 17:24:22 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:40:22 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,20 @@
 
 int main() 
 {
-    Bureaucrat chef("Chef", 1);
-    Intern xy;
-    AForm* shrub = xy.makeForm("ShrubberyCreationForm", "Home");
-    chef.signForm(*shrub);
-    chef.executeForm(*shrub);
-    delete shrub;
-    
+    try
+    {
+        Bureaucrat chef("Chef", 1);
+        Intern Butch;
+        AForm* ppf = Butch.makeForm("PresidentialPardonForm", "Home");
+        if (ppf == nullptr)
+            return 0;
+
+        chef.signForm(*ppf);
+        chef.executeForm(*ppf);
+        delete ppf;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << '\n';
+    }
 }

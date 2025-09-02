@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:01:01 by cwolf             #+#    #+#             */
-/*   Updated: 2025/09/01 17:22:54 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 11:07:05 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 class Intern
 {
     private:
-        std::string option[3] = {"presidentialpardonform", "robotomyrequestform", "shrubberycreationform"};
+        std::string option[3] = {"shrubberycreationform", "robotomyrequestform", "presidentialpardonform"};
         int checkFormName(std::string formName);
         
         public:

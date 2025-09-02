@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:21:25 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 12:38:24 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:37:33 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,8 +109,8 @@ void Bureaucrat::executeForm(AForm const & form) const
 {
 	try{
 		
-		form.execute(*this);
 		std::cout << getName() << " executed " << form.getName() << std::endl;
+		form.execute(*this);
 	}
 	catch (std::exception &e)
 	{

@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 15:03:54 by cwolf             #+#    #+#             */
-/*   Updated: 2025/09/01 17:10:18 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:35:44 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,37 +38,6 @@ Intern::~Intern()
     std::cout << "Intern Destrucor called" << std::endl;
 }
 
-AForm* Intern::makeForm(std::string formName, std::string target)
-{
-    int i = Intern::checkFormName(formName); // jetzt int statt bool!
-    if (i == -1)
-    {
-        std::cout << "Wrong form name!" << std::endl;
-        return nullptr;
-    }
-
-    switch (i)
-    {
-        case 0:
-        {
-            std::cout << "Intern creates ShrubberyCreationForm" << std::endl;
-            return new ShrubberyCreationForm(target);
-        }
-        case 1:
-        {
-            std::cout << "Intern creates RobotomyRequestForm" << std::endl;
-            return new RobotomyRequestForm(target);
-        }
-        case 2:
-        {
-            std::cout << "Intern creates PresidentialPardonForm" << std::endl;
-            return new PresidentialPardonForm(target);
-        }
-        default:
-            return nullptr;
-    }
-}
-
 int Intern::checkFormName(std::string formName)
 {   
     std::string cleaned;
@@ -86,5 +55,21 @@ int Intern::checkFormName(std::string formName)
             return i;
     }
     return -1;
+}
 
+AForm* Intern::makeForm(std::string formName, std::string target)
+{  
+    AForm* (*constructors[])(const std::string &) =
+    {
+        [](const std::string &target) -> AForm*{return new ShrubberyCreationForm(target); },
+        [](const std::string &target) -> AForm*{return new RobotomyRequestForm(target); },
+        [](const std::string &target) -> AForm*{return new PresidentialPardonForm(target); },
+    };
+    int i = checkFormName(formName);
+    if (i == -1)
+    {
+        std::cout << "Wrong file name" << std::endl;
+        return nullptr;
+    }
+    return constructors[i](target);
 }
