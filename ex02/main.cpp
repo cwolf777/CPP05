@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:20:01 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 12:48:14 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:33:36 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,13 @@
 #include "PresidentialPardonForm.hpp"
 #include <iostream>
  
-
 int main() 
 {
     try {
-        Bureaucrat chef("John",1);
-        Bureaucrat intern("Bob",150);
-        ShrubberyCreationForm first("Target1");
+        Bureaucrat chef("Bossman",1);
+        Bureaucrat intern("Intern",150);
+        ShrubberyCreationForm first("Garden");
         std::cout << first << std::endl;
-        std::cout << std::endl;
-
-
         chef.signForm(first);
         std::cout << first << std::endl;
         std::cout << std::endl;
@@ -46,12 +42,7 @@ int main()
             std::cerr << "Exception caught: " << e.what() << std::endl;
         }
         std::cout << std::endl;
-        try {
-            first.execute(chef);
-        } catch (std::exception &e) {
-            std::cerr << "Exception caught: " << e.what() << std::endl;
-        }
-        std::cout << std::endl;
+        first.execute(chef);
     }
     catch (std::exception &e)
     {
@@ -62,13 +53,10 @@ int main()
 // int main() 
 // {
 //     try {
-//         Bureaucrat chef("John",1);
-//         Bureaucrat intern("Bob",150);
-//         RobotomyRequestForm first("Target1");
+//         Bureaucrat chef("Bossman",1);
+//         Bureaucrat intern("Intern",150);
+//         RobotomyRequestForm first("Robotomy Target");
 //         std::cout << first << std::endl;
-//         std::cout << std::endl;
-
-
 //         chef.signForm(first);
 //         std::cout << first << std::endl;
 //         std::cout << std::endl;
@@ -88,12 +76,7 @@ int main()
 //             std::cerr << "Exception caught: " << e.what() << std::endl;
 //         }
 //         std::cout << std::endl;
-//         try {
-//             first.execute(chef);
-//         } catch (std::exception &e) {
-//             std::cerr << "Exception caught: " << e.what() << std::endl;
-//         }
-//         std::cout << std::endl;
+//         first.execute(chef);
 //     }
 //     catch (std::exception &e)
 //     {
@@ -104,13 +87,10 @@ int main()
 // int main() 
 // {
 //     try {
-//         Bureaucrat chef("John",1);
-//         Bureaucrat intern("Bob",150);
-//         PresidentialPardonForm first("Target1");
+//         Bureaucrat chef("Bossman",1);
+//         Bureaucrat intern("Intern",150);
+//         PresidentialPardonForm first("Presidential Target");
 //         std::cout << first << std::endl;
-//         std::cout << std::endl;
-
-
 //         chef.signForm(first);
 //         std::cout << first << std::endl;
 //         std::cout << std::endl;
@@ -130,12 +110,7 @@ int main()
 //             std::cerr << "Exception caught: " << e.what() << std::endl;
 //         }
 //         std::cout << std::endl;
-//         try {
-//             first.execute(chef);
-//         } catch (std::exception &e) {
-//             std::cerr << "Exception caught: " << e.what() << std::endl;
-//         }
-//         std::cout << std::endl;
+//         first.execute(chef);
 //     }
 //     catch (std::exception &e)
 //     {

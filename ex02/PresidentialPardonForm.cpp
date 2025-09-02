@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   PresidentialPardonForm.cpp                          :+:      :+:    :+:  */
+/*   PresidentialPardonForm.cpp                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 18:21:51 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 12:39:58 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:32:29 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,5 +55,5 @@ std::string PresidentialPardonForm::getTarget() const
 
 void PresidentialPardonForm::performAction() const
 {
-    std::cout << _target << " as been pardoned by Zaphod Beeblebrox!" << std::endl;
+    std::cout << "Executed: " << _target << " as been pardoned by Zaphod Beeblebrox!" << std::endl;
 }

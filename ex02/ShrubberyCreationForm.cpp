@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 18:21:51 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 12:39:58 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:31:45 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ void ShrubberyCreationForm::performAction() const
 		std::cerr << "Could not create output file\n";
 		return ;
 	}
+    std::cout << "Executed: A <ASCII TREE> has appeared in your working directory!" << std::endl;
 
     outfile << R"(
              _{\ _{\{\/}/}/}__
