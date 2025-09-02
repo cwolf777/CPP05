@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:21:25 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 12:38:24 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:15:45 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void Bureaucrat::incrGrade()
 {
 	if (_grade <= 1)
 	{
-		GradeTooHighException();
+		throw GradeTooHighException();
 	}
 	_grade -= 1;
 }
@@ -69,7 +69,7 @@ void Bureaucrat::decrGrade()
 {
 	if (_grade >= 150)
 	{
-		GradeTooLowException();
+		throw GradeTooLowException();
 	}
 	_grade += 1;
 }

@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 18:21:51 by cwolf             #+#    #+#             */
-/*   Updated: 2025/08/28 12:39:58 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 14:15:00 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ void Form::beSigned(Bureaucrat &b)
 {
 	if (b.getGrade() <= getGradeToExecute())
 	{
+		std::cout << b.getName() << " has signed " << getName() << "." << std::endl;
 		_signed = true;
 	}
 	else
