@@ -6,7 +6,7 @@
 /*   By: cwolf <cwolf@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 10:20:01 by cwolf             #+#    #+#             */
-/*   Updated: 2025/09/02 13:49:22 by cwolf            ###   ########.fr       */
+/*   Updated: 2025/09/02 16:30:38 by cwolf            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int main (void)
 {
 	try
 	{
-		Bureaucrat max("Max Mustermann", 15);
+		Bureaucrat max("Max Mustermann", 1);
 		std::cout << max << std::endl;
 		max.decrGrade();
 		max.incrGrade();
